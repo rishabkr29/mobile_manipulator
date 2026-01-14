@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="mobile_manipulator">
+  
+  <!-- Include TurtleBot3 Burger description -->
+  <xacro:include filename="$(arg turtlebot3_description_path)/urdf/turtlebot3_burger.urdf" />
+  
+  <!-- Include Doosan arm -->
+  <xacro:include filename="$(arg mobile_manipulator_description_path)/urdf/doosan_arm.urdf.xacro" />
+  
+  <!-- Mount arm on TurtleBot3 base -->
+  <joint name="base_to_arm" type="fixed">
+    <parent link="base_link"/>
+    <child link="arm_base_link"/>
+    <origin xyz="0.0 0.0 0.15" rpy="0 0 0"/>
+  </joint>
+
+  <!-- Gazebo plugins for arm joints -->
+  <gazebo>
+    <plugin name="gazebo_ros2_control" filename="libgazebo_ros2_control.so">
+      <parameters>$(arg mobile_manipulator_description_path)/config/arm_controllers.yaml</parameters>
+    </plugin>
+  </gazebo>
+
+</robot>

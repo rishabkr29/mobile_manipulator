@@ -1,0 +1,68 @@
+<?xml version="1.0" ?>
+<sdf version="1.6">
+  <world name="industrial_hospital_world">
+    <!-- Basic lighting and physics -->
+    <include>
+      <uri>model://sun</uri>
+    </include>
+
+    <!-- Ground plane -->
+    <include>
+      <uri>model://ground_plane</uri>
+    </include>
+
+    <!-- Simple corridor layout to mimic an industrial / hospital environment -->
+    <model name="corridor_walls">
+      <static>true</static>
+      <link name="corridor_link">
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>10 0.2 2.5</size>
+            </box>
+          </geometry>
+          <pose>0 1.5 1.25 0 0 0</pose>
+        </collision>
+        <collision name="collision2">
+          <geometry>
+            <box>
+              <size>10 0.2 2.5</size>
+            </box>
+          </geometry>
+          <pose>0 -1.5 1.25 0 0 0</pose>
+        </collision>
+      </link>
+    </model>
+
+    <!-- A few obstacles representing equipment / shelves -->
+    <model name="equipment_block_1">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.8 0.8 1.0</size>
+            </box>
+          </geometry>
+          <pose>2.0 0.0 0.5 0 0 0</pose>
+        </collision>
+      </link>
+    </model>
+
+    <model name="equipment_block_2">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.6 0.6 1.2</size>
+            </box>
+          </geometry>
+          <pose>-2.0 0.5 0.6 0 0 0</pose>
+        </collision>
+      </link>
+    </model>
+  </world>
+</sdf>
+
+
