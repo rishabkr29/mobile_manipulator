@@ -22,19 +22,19 @@ def generate_launch_description():
             'worlds',
             'industrial_hospital.world'
         ]),
-        description='Path to world file (defaults to industrial hospital-like world)'
+        description='/home/ros_master/Desktop/my_projects/mobile_manipulator/src/mobile_manipulator_description/worlds'
     )
 
-    # Start Gazebo with the specified world
-    gazebo_cmd = ExecuteProcess(
-        cmd=[
-            'gazebo',
-            LaunchConfiguration('world_file'),
-            '--verbose',
-            '-s', 'libgazebo_ros_factory.so'
-        ],
-        output='screen'
-    )
+    # # Start Gazebo with the specified world
+    # gazebo_cmd = ExecuteProcess(
+    #     cmd=[
+    #         'gazebo',
+    #         LaunchConfiguration('world_file'),
+    #         '--verbose',
+    #         '-s', 'libgazebo_ros_factory.so'
+    #     ],
+    #     output='screen'
+    # )
 
     # Include mobile manipulator Gazebo launch
     mobile_manipulator_launch = IncludeLaunchDescription(
@@ -79,7 +79,7 @@ def generate_launch_description():
     return LaunchDescription([
         use_sim_time_arg,
         world_file_arg,
-        gazebo_cmd,                  # starts Gazebo with industrial-style world
+        # gazebo_cmd,                  # starts Gazebo with industrial-style world
         mobile_manipulator_launch,   # spawns robot into that world
         mission_control_node,
         sensor_monitor_node,

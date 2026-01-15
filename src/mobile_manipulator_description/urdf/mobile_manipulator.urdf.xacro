@@ -1,17 +1,17 @@
 <?xml version="1.0"?>
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="mobile_manipulator">
-  
+
   <!-- Include TurtleBot3 Burger description -->
   <xacro:include filename="$(arg turtlebot3_description_path)/urdf/turtlebot3_burger.urdf" />
-  
+
   <!-- Include Doosan arm -->
   <xacro:include filename="$(arg mobile_manipulator_description_path)/urdf/doosan_arm.urdf.xacro" />
-  
+
   <!-- Mount arm on TurtleBot3 base -->
   <joint name="base_to_arm" type="fixed">
-    <parent link="base_link"/>
-    <child link="arm_base_link"/>
-    <origin xyz="0.0 0.0 0.15" rpy="0 0 0"/>
+    <parent link="base_link" />
+    <child link="arm_base_link" />
+    <origin xyz="0.0 0.0 0.09" rpy="0 0 0" />
   </joint>
 
   <!-- Gazebo plugins for arm joints -->
@@ -19,6 +19,61 @@
     <plugin name="gazebo_ros2_control" filename="libgazebo_ros2_control.so">
       <parameters>$(arg mobile_manipulator_description_path)/config/arm_controllers.yaml</parameters>
     </plugin>
+
+    <!-- Gazebo plugin for TurtleBot3 base differential drive -->
+    <plugin name="gazebo_ros_diff_drive" filename="libgazebo_ros_diff_drive.so">
+      <update_rate>100</update_rate>
+      <left_joint>wheel_left_joint</left_joint>
+      <right_joint>wheel_right_joint</right_joint>
+      <wheel_separation>0.160</wheel_separation>
+      <wheel_diameter>0.066</wheel_diameter>
+      <max_wheel_torque>30.0</max_wheel_torque>
+      <max_wheel_acceleration>2.0</max_wheel_acceleration>
+      <command_topic>/cmd_vel</command_topic>
+      <publish_odom>true</publish_odom>
+      <publish_odom_tf>true</publish_odom_tf>
+      <odometry_topic>/odom</odometry_topic>
+      <odometry_frame>odom</odometry_frame>
+      <robot_base_frame>base_link</robot_base_frame>
+      <publish_tf>true</publish_tf>
+      <legacy_mode>false</legacy_mode>
+    </plugin>
+  </gazebo>
+
+  <!-- Enable gazebo for arm_base_link -->
+  <gazebo reference="arm_base_link">
+    <material>Gazebo/Gray</material>
+    <selfCollide>false</selfCollide>
+  </gazebo>
+
+  <!-- Enable gazebo for all arm links to prevent collapsing -->
+  <gazebo reference="link1">
+    <material>Gazebo/Blue</material>
+    <selfCollide>false</selfCollide>
+  </gazebo>
+  <gazebo reference="link2">
+    <material>Gazebo/Red</material>
+    <selfCollide>false</selfCollide>
+  </gazebo>
+  <gazebo reference="link3">
+    <material>Gazebo/Green</material>
+    <selfCollide>false</selfCollide>
+  </gazebo>
+  <gazebo reference="link4">
+    <material>Gazebo/Yellow</material>
+    <selfCollide>false</selfCollide>
+  </gazebo>
+  <gazebo reference="link5">
+    <material>Gazebo/Cyan</material>
+    <selfCollide>false</selfCollide>
+  </gazebo>
+  <gazebo reference="end_effector_link">
+    <material>Gazebo/Magenta</material>
+    <selfCollide>false</selfCollide>
+  </gazebo>
+  <gazebo reference="gripper_link">
+    <material>Gazebo/White</material>
+    <selfCollide>false</selfCollide>
   </gazebo>
 
 </robot>
