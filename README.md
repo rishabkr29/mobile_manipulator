@@ -1,6 +1,6 @@
 # Mobile Manipulator Mission Control System
 
-A comprehensive ROS2 Humble solution for coordinating mobile manipulation tasks, integrating navigation (Nav2) and manipulation capabilities with robust error handling and sensor monitoring.
+A comprehensive ROS2 Humble solution for coordinating mobile manipulation tasks, integrating navigation (Nav2) and manipulation with error handling and sensor monitoring.
 
 ## System Architecture
 
@@ -18,11 +18,11 @@ The system consists of three main packages:
 ┌─────────────────────────────────────────────────────────────┐
 │                    Mission Control Node                     │
 │  ┌──────────────────────────────────────────────────────┐   │
-│  │              State Machine                            │  │
-│  │  IDLE → NAV_TO_PICKUP → PICK → NAV_TO_PLACE → PLACE│  │
+│  │              State Machine                           │   │
+│  │  IDLE → NAV_TO_PICKUP → PICK → NAV_TO_PLACE → PLACE  │   │
 │  └──────────────────────────────────────────────────────┘   │
 │           │                    │                            │
-│           ▼                             ▼                            │
+│           ▼                    ▼                            │
 │  ┌──────────────┐    ┌──────────────────┐                   │
 │  │ Navigation   │    │  Manipulation    │                   │
 │  │   Client     │    │     Client       │                   │
@@ -30,7 +30,7 @@ The system consists of three main packages:
 │           │                    │                            │
 └───────────┼────────────────────┼────────────────────────────┘
             │                    │
-                  ▼                             ▼
+            ▼                    ▼
     ┌──────────────┐    ┌──────────────────┐
     │    Nav2      │    │  Arm Controller  │
     │  (Navigate)  │    │  (Joint Traj)    │
@@ -153,59 +153,7 @@ mobile_manipulator/
 
 ## Running the System
 
-### Option 1: Complete System (Recommended)
-
-Launch the complete system with robot, industrial-style world, mission control, and sensors.
-
-You will typically use **three or four terminals**:
-
-- **Terminal 1 – Gazebo + robot + mission control + sensors**
-
-```bash
-export TURTLEBOT3_MODEL=burger
-cd /home/ros_master/Desktop/my_projects/mobile_manipulator
-source install/setup.bash
-
-ros2 launch mobile_manipulator_description complete_system.launch.py
-```
-
-- **Terminal 2 – Static transform (odom → base_link)**
-
-Nav2 expects an `odom` frame. For this assignment, a simple static TF is sufficient:
-
-```bash
-source /opt/ros/humble/setup.bash
-cd /home/ros_master/Desktop/my_projects/mobile_manipulator
-source install/setup.bash
-
-ros2 run tf2_ros static_transform_publisher 0 0 0 0 0 0 odom base_link
-```
-
-- **Terminal 3 – Nav2 bringup (navigation stack)**
-
-```bash
-source /opt/ros/humble/setup.bash
-cd /home/ros_master/Desktop/my_projects/mobile_manipulator
-source install/setup.bash
-
-ros2 launch nav2_bringup bringup_launch.py \
-  use_sim_time:=true \
-  map:=/opt/ros/humble/share/nav2_bringup/maps/turtlebot3_world.yaml
-```
-
-- **Terminal 4 – (Optional) RViz2 for visualization**
-
-```bash
-source /opt/ros/humble/setup.bash
-cd /home/ros_master/Desktop/my_projects/mobile_manipulator
-source install/setup.bash
-
-rviz2
-```
-
-In RViz2, set **Fixed Frame** to `map` and add `Map`, `TF`, `LaserScan` (`/scan`), and `RobotModel` displays.
-
-### Option 2: Individual Components
+### Individual Components
 
 You can also launch each part separately if you prefer:
 
@@ -425,27 +373,9 @@ colcon test-result --verbose
    - Install TurtleBot3 Gazebo models: `sudo apt install ros-humble-turtlebot3-gazebo`.
    - These warnings mainly affect visuals; the mission logic and state machine still function.
 
-## Future Enhancements
-
-### Bonus Features (Optional)
-- [ ] Camera-based object verification
-- [ ] Concurrent task execution (queue multiple goals)
-- [ ] Energy-aware behaviors (battery monitoring)
-- [ ] Safety-aware behaviors (obstacle zones)
-- [ ] MoveIt2 integration for advanced planning
-- [ ] Perception pipeline for object detection
-
-## Code Quality
-
-- **Modularity**: Clear separation of concerns across packages
-- **Documentation**: Comprehensive comments and README
-- **Error Handling**: Robust error handling and recovery
-- **ROS2 Best Practices**: Proper use of actions, services, and topics
-- **State Management**: Well-defined state machine with clear transitions
-
 ## Acknowledgments
 
-- TurtleBot3 team for the mobile base
+- TurtleBot3 team for the mobile bas
 - Nav2 team for navigation stack
 - ROS2 community for excellent tooling
 
